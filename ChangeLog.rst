@@ -50,6 +50,9 @@ General
   ``OperationalError``, but later commits work. They used to fail until
   ``rollback()`` was called (#747).
 
+- Add ``_mssql.MSSQLConnection.execute_many()``, an alias of ``executemany()``
+  named like the other ``execute_*`` methods (#904).
+
 
 Version 2.4.8 - 2026-12-13 - Mikhail Terekhov
 =============================================
