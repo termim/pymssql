@@ -81,6 +81,9 @@ General
   for shorter strings. A non-ASCII string longer than 4000 characters is an error
   for a ``sql_variant`` parameter.
 
+- A ``callproc()`` that fails because of an argument, for example one of an
+  unsupported type, no longer breaks the next ``callproc()`` on the connection.
+
 
 Version 2.4.8 - 2026-12-13 - Mikhail Terekhov
 =============================================
