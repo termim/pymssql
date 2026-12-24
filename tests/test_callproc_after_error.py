@@ -1,5 +1,6 @@
 """A callproc() that fails does not break the next one."""
 
+import pymssql
 import pytest
 from pymssql import _mssql
 
@@ -19,7 +20,7 @@ def conn():
 def test_callproc_after_unsupported_argument(conn, failing):
     cursor = conn.cursor()
     cursor.execute("CREATE PROCEDURE #p @a int, @b int = 0 AS SELECT @a, @b")
-    with pytest.raises(_mssql.MSSQLDriverException, match="database type"):
+    with pytest.raises(pymssql.InterfaceError, match="database type"):
         cursor.callproc(failing, (1, object()))
 
     cursor.callproc("#p", (2,))

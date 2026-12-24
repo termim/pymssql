@@ -84,6 +84,12 @@ General
 - A ``callproc()`` that fails because of an argument, for example one of an
   unsupported type, no longer breaks the next ``callproc()`` on the connection.
 
+- ``callproc()`` raises ``pymssql.InterfaceError`` for a parameter of an unsupported
+  type and other driver errors, as documented.
+
+  Compatibility note: it used to raise ``_mssql.MSSQLDriverException``, which is not
+  a ``pymssql.Error``.
+
 
 Version 2.4.8 - 2026-12-13 - Mikhail Terekhov
 =============================================
